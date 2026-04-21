@@ -1,6 +1,5 @@
 requests
 python-dotenv
-<<<<<<< HEAD
 
 # Machine Learning & LLM
 torch
@@ -13,12 +12,10 @@ numpy
 streamlit
 
 # API & Utilities
-requests
 urllib3
 
 # Optional but recommended for training progress bars
 tqdm
-=======
-streamlit
-streamlit
->>>>>>> 1fb6d99 (Final Build: Integrated Hybrid Logic with Detailed Fact-Check Explanations)
+
+# Testing
+pytest
