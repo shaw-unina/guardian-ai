@@ -3,11 +3,14 @@ from transformers import pipeline
 import requests
 import os
 import urllib.parse
+from dotenv import load_dotenv
 
 # --- Configuration ---
 MODEL_PATH = "models/misinfo_llm"
-# Make sure this is your valid key
-API_KEY = "AIzaSyDuZlBM5m6pBNxFzbLXw_HSxecSFeZ1-HY" 
+
+# Load environment variables from .env file
+load_dotenv()
+API_KEY = os.getenv("GOOGLE_FACT_CHECK_API_KEY")
 
 # --- Load Custom Model ---
 @st.cache_resource
@@ -20,6 +23,10 @@ classifier = load_custom_llm()
 
 # --- Google Fact Check Logic ---
 def check_google_fact(claim):
+    if not API_KEY:
+        st.error("⚠️ API key not configured. Please set GOOGLE_FACT_CHECK_API_KEY in .env file")
+        return []
+    
     encoded_claim = urllib.parse.quote(claim)
     url = f"https://factchecktools.googleapis.com/v1alpha1/claims:search?query={encoded_claim}&key={API_KEY}"
     response = requests.get(url).json()
